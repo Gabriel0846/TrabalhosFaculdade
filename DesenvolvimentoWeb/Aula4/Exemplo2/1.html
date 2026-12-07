@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+        }
+        .container{
+            display: grid;
+        }
+        header{
+            grid-column-start: 1;
+            grid-column-end: 12;
+            background-color: #506e6a;
+        }
+        .menu{
+            grid-column-start: 6;
+            grid-column-end: 12;
+            justify-content: center;
+            gap: 20px;
+        }
+        .imagem_leo{
+            grid-column-start: 1;
+            grid-column-end: 1;
+        }
+        .principal{
+            grid-column-start: 4;
+            grid-column-end: 12;
+            padding: 15px;
+            padding-left: 15px;
+            text-align: justify;
+        }
+        footer{
+            grid-column-start: 1;
+            grid-column-end: 12;
+            background-color: #506e6a;
+            color: white;
+            text-align: center;
+        }
+        ul{
+            list-style-type: none;
+            color: 506e6a;
+        }
+        a,
+        a:link{
+            text-decoration: none;
+            padding: 8px 16px;
+            border: solid #506e6a 1px;
+        }
+        li {
+            float: left;
+        }
+        a:houver{
+            background-color: #506e6a;
+            color: white;
+        }
+        @media only screen and (max-width: 767px){
+            .wrapper{
+                grid-column-start: 1;
+                grid-column-end: 1;
+            }
+            .imagem_leo{
+                grid-column-start: 1;
+                grid-column-end: 1;
+            }
+            .principal{
+                grid-column-start: 1;
+                grid-column-end: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="container">
+        <h1 style="color: white; text-align: center;">Biografia Leonardo da Vinci</h1>
+        <br>
+    </header>
+    <nav class="container menu">
+        <ul>
+            <li><a href="index.html">Biografia</a></li>
+            <li><a href="obras.html">Obras</a></li>
+            <li><a href="curiosidades.html">Curiosidades</a></li>
+        </ul>
+    </nav>
+    <div class="container wrapper">
+        <aside class="imagem_leo">
+            <img src="leonardo.png">
+            <div class="infos">
+                <p><strong>Ocupação</strong> Pintor italiano</p>
+                <p>
+                    <strong>Data do nascimento</strong>
+                    15/04/1452
+                </p>
+                <p><strong>Data da morte</strong> 02/05/1519 (aos 67 anos)</p>
+            </div>
+        </aside>
+        <section class="principal">
+            <h1>Leonardo da Vinci</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque possimus quibusdam soluta rerum aut sed nemo ipsum eveniet, totam quam similique maiores praesentium iure consequatur omnis quidem impedit accusantium maxime?</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem saepe sint ullam reiciendis optio, recusandae iste fugit tempore possimus rem ipsam distinctio rerum fuga, commodi neque sequi tenetur ab assumenda?</p>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Unde, consequuntur? Ut sapiente voluptas, doloribus fugiat corporis, ex, culpa expedita reprehenderit quasi a harum nostrum sequi hic dolore enim. Libero, perspiciatis?</p>
+        </section>
+    </div>
+    <footer class="container">
+        <h1>Desenvolvido para fins educacionais</h1>
+    </footer>
+</body>
+</html>
