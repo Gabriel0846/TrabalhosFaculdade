@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //leitura do sexo digitado pelo usuario
+    var sexo=prompt("digite o sexo (M/F): ");
+    var sexo=sexo.toLocaleUpperCase();
+
+    //verificar se é valido
+    if(sexo == "M" || sexo == "F"){
+        if(sexo == "M"){
+            //sexo masculino
+            alert("Sexo masculino");
+        }
+        //sexo feminino
+        alert("Sexo feminino");
+    }
+    else{
+        alert("Sexo invalido")
+    }
+    </script>
+</body>
+</html>

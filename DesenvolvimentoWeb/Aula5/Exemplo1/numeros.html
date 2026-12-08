@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //cria um array vazio para armazenar os numeros
+        let numeros = [];
+        //pede ao usuario para digitar 10 numeros e armazena cada um na array
+        for (let i=0; i<10; i++){
+            numeros.push(parseInt(prompt(`Digite o ${i+1}º numero:`)));
+        }
+
+        //cria variaveis para armazenar a quantidade de numeros pares e impares
+        let pares = 0
+        let impares =0
+
+        //percorre o array e verifica um por um os pares e impares
+        for (let i=0; i<numeros.length; i++){
+            if(numeros[i] % 2 == 0){
+                pares++
+            }else{
+                impares++;
+            }
+        }
+
+        //exibe a quantidade de numeros pares e impares
+        console.log(`quantidade de numeros pares: ${pares}`);
+        console.log(`quantidade de numeros impares: ${impares}`);
+
+        //exibe a quantidade de numeros pares e impares
+        alert(`quantidade de numeros pares: ${pares}\rquantidade de numeros impares: ${impares}`);
+        console.log(`quantidade de numeros impares: ${impares}`);
+    </script>
+</body>
+</html>

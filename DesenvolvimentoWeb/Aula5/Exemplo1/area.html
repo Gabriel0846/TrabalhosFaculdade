@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area</title>
+</head>
+<body>
+    <script>
+        //solicitar o raio do circulo
+        let raio = prompt("insira o raio do circulo: ");
+
+        //converter o raio de string para numero
+        raio=parseFloat(raio);
+
+        //calcular a area do circulo
+        const area=Math.PI*Math.pow(raio,2);
+
+        //exibir o resultado
+        console.log("a area do circulo é ", area);
+
+        alert("a area do circulo é "+area.toFixed(2))
+    </script>
+</body>
+</html>
