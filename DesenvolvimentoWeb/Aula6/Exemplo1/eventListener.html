@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>addeventListener e removeEventListener</h2>
+    <p>Podemos adicionar mais de um em botões</p>
+    <div id="div">Hello World</div><br><br>
+    <div id="myID">Minha div</div><br><br>
+    <button onclick="Mycolor()">Change Color</button><br><br>
+    <button onclick="removerEvento()">Remove</button>
+    <br><br>
+    <button id="mybtn">Teste</button>
+    <br><br>
+    <p id="teste"></p>
+
+    <script>
+        var x = document.getElementById("mybtn");
+        x.addEventListener("mouseover", umFunction);
+        x.addEventListener("click", doisFunction);
+        x.addEventListener("mouseout", tresFunction);
+
+        function umFunction(){
+            document.getElementById("teste").innerHTML+="Mouse sobre!<br>";
+        }
+        function doisFunction(){
+            document.getElementById("teste").innerHTML+="Clickado!<br>";
+        }
+        function tresFunction(){
+            document.getElementById("teste").innerHTML+="Mouse fora!<br>"
+        }
+        function quatroFunction(){
+            elemento.style.backgroundColor = 'green';
+        }
+        var elemento = document.getElementById('div');
+        elemento.addEventListener('click', quatroFunction);
+
+        function Mycolor(){
+            var element = document.getElementById('myID');
+            element.style.backgroundColor='yellow';
+        }
+    </script>
+</body>
+</html>

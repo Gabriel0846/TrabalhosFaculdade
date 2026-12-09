@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+    function abreJanela() {
+        novaJanela=window.open('https://goggle.com', '_blank', 'width=400, height=400')
+    }
+    function fechaJanela(){
+        novaJanela.close();
+    }
+</script>
+<body>
+    <button onclick="abreJanela()">Abrir janela</button>
+    <button onclick="fechaJanela()">Fecha janela</button>
+</body>
+</html>
