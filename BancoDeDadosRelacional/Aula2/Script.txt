@@ -1,137 +1,135 @@
-CREATE TABLE Cidade (
-  Id INTEGER UNSIGNED NOT NULL,
-  Estado_Id INTEGER UNSIGNED NOT NULL,
-  Descricao VARCHAR(150) NULL,
-  PRIMARY KEY(Id),
-  INDEX Cidade_FKIndex1(Estado_Id)
+CREATE TABLE cidade (
+  id INTEGER UNSIGNED NOT NULL,
+  estado_Id INTEGER UNSIGNED NOT NULL,
+  descricao VARCHAR(150) NULL,
+  PRIMARY KEY(id),
+  INDEX Cidade_FKIndex1(estado_Id)
 );
 
-CREATE TABLE Cliente (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  Usuario_Id INTEGER UNSIGNED NOT NULL,
-  Cidade_Id INTEGER UNSIGNED NOT NULL,
-  Nome VARCHAR NULL,
-  DataNascimento DATE NULL,
-  Genero CHAR NULL,
-  Telefone VARCHAR NULL,
-  PRIMARY KEY(Id),
-  INDEX Cliente_FKIndex1(Cidade_Id),
-  INDEX Cliente_FKIndex2(Usuario_Id)
+CREATE TABLE cliente (
+  id INTEGER UNSIGNED NOT NULL,
+  usuario_id INTEGER UNSIGNED NOT NULL,
+  cidade_Id INTEGER UNSIGNED NOT NULL,
+  nome VARCHAR(150) NULL,
+  dataNascimento DATE NULL,
+  genero CHAR(01) NULL,
+  telefone VARCHAR(30) NULL,
+  PRIMARY KEY(id),
+  INDEX Cliente_FKIndex1(cidade_Id),
+  INDEX cliente_FKIndex3(usuario_id)
 );
 
-CREATE TABLE Endereco (
-  Id INTEGER UNSIGNED NOT NULL,
-  Cliente_Id INTEGER UNSIGNED NOT NULL,
-  Rua VARCHAR NULL,
-  NumeroImovel VARCHAR(10) NULL,
-  Complemento VARCHAR(30) NULL,
-  Bairro VARCHAR(50) NULL,
-  Cep INTEGER UNSIGNED NULL,
-  PontoReferencia VARCHAR(100) NULL,
-  PRIMARY KEY(Id),
-  INDEX Endereco_FKIndex1(Cliente_Id)
+CREATE TABLE endereco (
+  id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  cliente_id INTEGER UNSIGNED NOT NULL,
+  rua VARCHAR(100) NULL,
+  numeroImovel VARCHAR(10) NULL,
+  complemento VARCHAR(30) NULL,
+  bairro VARCHAR(50) NULL,
+  cep INTEGER UNSIGNED NULL,
+  pontoReferencia VARCHAR(100) NULL,
+  PRIMARY KEY(id),
+  INDEX endereco_FKIndex1(cliente_id)
 );
 
 CREATE TABLE Entregador (
   Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  Cidade_Id INTEGER UNSIGNED NOT NULL,
-  Cnh INTEGER UNSIGNED NULL,
-  Nome VARCHAR NULL,
-  Endereco VARCHAR NULL,
-  Telefone VARCHAR NULL,
+  cidade_Id INTEGER UNSIGNED NOT NULL,
+  cnh INTEGER UNSIGNED NULL,
+  nome VARCHAR(150) NULL,
+  endereco VARCHAR(150) NULL,
+  telefone VARCHAR(30) NULL,
   PRIMARY KEY(Id),
-  INDEX Entregador_FKIndex1(Cidade_Id)
+  INDEX Entregador_FKIndex1(cidade_Id)
 );
 
-CREATE TABLE Estado (
-  Id INTEGER UNSIGNED NOT NULL,
-  Descricao VARCHAR(100) NULL,
-  Sigla CHAR(2) NULL,
-  PRIMARY KEY(Id)
+CREATE TABLE estado (
+  id INTEGER UNSIGNED NOT NULL,
+  descricao VARCHAR(100) NULL,
+  sigla CHAR(2) NULL,
+  PRIMARY KEY(id)
 );
 
-CREATE TABLE Funcionario (
-  Id INTEGER UNSIGNED NOT NULL,
-  Usuario_Id INTEGER UNSIGNED NOT NULL,
+CREATE TABLE funcionario (
+  id INTEGER UNSIGNED NOT NULL,
+  usuario_id INTEGER UNSIGNED NOT NULL,
   Restaurante_Id INTEGER UNSIGNED NOT NULL,
-  Cidade_Id INTEGER UNSIGNED NOT NULL,
-  Nome VARCHAR NULL,
-  Email VARCHAR NULL,
-  Senha VARCHAR NULL,
-  Telefone VARCHAR NULL,
-  DataAdmissao DATE NULL,
-  DataNascimento DATE NULL,
-  PRIMARY KEY(Id),
-  INDEX Funcionario_FKIndex1(Cidade_Id),
+  cidade_Id INTEGER UNSIGNED NOT NULL,
+  nome VARCHAR(150) NULL,
+  endereco VARCHAR(100) NULL,
+  telefone VARCHAR(30) NULL,
+  dataAdmissao DATE NULL,
+  dataNascimento DATE NULL,
+  PRIMARY KEY(id),
+  INDEX Funcionario_FKIndex1(cidade_Id),
   INDEX Funcionario_FKIndex2(Restaurante_Id),
-  INDEX Funcionario_FKIndex3(Usuario_Id)
+  INDEX Funcionario_FKIndex4(usuario_id)
 );
 
-CREATE TABLE Pedido (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  StatusPedido_Id INTEGER UNSIGNED NOT NULL,
-  Cliente_Id INTEGER UNSIGNED NOT NULL,
+CREATE TABLE pedido (
+  id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  statusPedido_Id INTEGER UNSIGNED NOT NULL,
+  cliente_Id INTEGER UNSIGNED NOT NULL,
   Restaurante_Id INTEGER UNSIGNED NOT NULL,
   Entregador_Id INTEGER UNSIGNED NOT NULL,
-  DataPedido DATE NULL,
-  TotalPedido DECIMAL NULL,
-  StatusPedido CHAR NULL,
-  PRIMARY KEY(Id),
+  dataPedido DATE NULL,
+  totalPedido DECIMAL NULL,
+  PRIMARY KEY(id),
   INDEX Pedido_FKIndex1(Entregador_Id),
   INDEX Pedido_FKIndex2(Restaurante_Id),
-  INDEX Pedido_FKIndex3(Cliente_Id),
-  INDEX Pedido_FKIndex4(StatusPedido_Id)
+  INDEX Pedido_FKIndex3(cliente_Id),
+  INDEX Pedido_FKIndex4(statusPedido_Id)
 );
 
-CREATE TABLE PedidoProduto (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  Produto_Id INTEGER UNSIGNED NOT NULL,
-  Pedido_Id INTEGER UNSIGNED NOT NULL,
-  QuantidadeProduto INTEGER UNSIGNED NULL,
-  ValorUnitario DECIMAL(10,2) NULL,
-  Desconto DECIMAL NULL,
-  PRIMARY KEY(Id, Produto_Id, Pedido_Id),
-  INDEX PedidoProduto_FKIndex1(Produto_Id),
-  INDEX PedidoProduto_FKIndex2(Pedido_Id)
+CREATE TABLE pedidoProduto (
+  id INTEGER UNSIGNED NOT NULL,
+  produto_Id INTEGER UNSIGNED NOT NULL,
+  pedido_Id INTEGER UNSIGNED NOT NULL,
+  quantidadeProduto INTEGER UNSIGNED NULL,
+  valorUnitario DECIMAL(10,2) NULL,
+  desconto DECIMAL NULL,
+  PRIMARY KEY(id, produto_Id, pedido_Id),
+  INDEX PedidoProduto_FKIndex1(produto_Id),
+  INDEX PedidoProduto_FKIndex2(pedido_Id)
 );
 
-CREATE TABLE Produto (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  TipoProduto_Id INTEGER UNSIGNED NOT NULL,
-  Descricao VARCHAR NULL,
-  ValorUnitario DECIMAL NULL,
-  Estoque INTEGER UNSIGNED NULL,
-  PRIMARY KEY(Id),
-  INDEX Produto_FKIndex1(TipoProduto_Id)
+CREATE TABLE produto (
+  id INTEGER UNSIGNED NOT NULL,
+  tipoProduto_id INTEGER UNSIGNED NOT NULL,
+  descricao VARCHAR(100) NULL,
+  valorUnitario DECIMAL NULL,
+  estoque INTEGER UNSIGNED NULL,
+  PRIMARY KEY(id),
+  INDEX Produto_FKIndex1(tipoProduto_id)
 );
 
 CREATE TABLE Restaurante (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  Cidade_Id INTEGER UNSIGNED NOT NULL,
-  RazaoSocial VARCHAR(100) NULL,
-  Endereco VARCHAR(100) NULL,
-  NomeFanasia VARCHAR NULL,
-  Telefone VARCHAR NULL,
-  PRIMARY KEY(Id),
-  INDEX Restaurante_FKIndex1(Cidade_Id)
+  id INTEGER UNSIGNED NOT NULL,
+  cidade_Id INTEGER UNSIGNED NOT NULL,
+  razaoSocial VARCHAR(150) NULL,
+  endereco VARCHAR(150) NULL,
+  nomeFanasia VARCHAR(150) NULL,
+  telefone VARCHAR(30) NULL,
+  PRIMARY KEY(id),
+  INDEX Restaurante_FKIndex1(cidade_Id)
 );
 
-CREATE TABLE StatusPedido (
-  Id INTEGER UNSIGNED NOT NULL,
-  Descricao VARCHAR(30) NULL,
-  PRIMARY KEY(Id)
+CREATE TABLE statusPedido (
+  id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  descricao VARCHAR(30) NULL,
+  PRIMARY KEY(id)
 );
 
-CREATE TABLE TipoProduto (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  Descricao VARCHAR(50) NULL,
-  PRIMARY KEY(Id)
+CREATE TABLE tipoProduto (
+  id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  descricao VARCHAR(50) NULL,
+  PRIMARY KEY(id)
 );
 
-CREATE TABLE Usuario (
-  Id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-  Email VARCHAR NULL,
-  Senha VARCHAR NULL,
-  PRIMARY KEY(Id)
+CREATE TABLE usuario (
+  id INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+  email VARCHAR(100) NULL,
+  senha VARCHAR(20) NULL,
+  PRIMARY KEY(id)
 );
 
