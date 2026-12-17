@@ -1,3 +1,5 @@
+CREATE database delivery;
+use delivery;
 CREATE TABLE cidade (
   id INTEGER UNSIGNED NOT NULL,
   estado_Id INTEGER UNSIGNED NOT NULL,
